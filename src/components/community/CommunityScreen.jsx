@@ -1,38 +1,33 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import Header from '../Header.jsx'
-import BottomNav from '../BottomNav.jsx'
+import { useEffect, useRef, useState } from 'react'
+import NavBar from '../NavBar.jsx'
 import PartnerCalendar from './PartnerCalendar.jsx'
 import InclusionGrid from './InclusionGrid.jsx'
 import InfoPopup from './InfoPopup.jsx'
 
-export default function CommunityScreen({ onHome }) {
+export default function CommunityScreen() {
+  const scrollRef = useRef(null)
   const [popupOpen, setPopupOpen] = useState(false)
 
   useEffect(() => {
-    const t = setTimeout(() => setPopupOpen(true), 1600)
+    const t = setTimeout(() => setPopupOpen(true), 1400)
     return () => clearTimeout(t)
   }, [])
 
   return (
-    <>
-      <Header title="COMMUNITY" onHome={onHome} />
-      <div className="phone-content">
-        <div className="community-wrap">
-          <PartnerCalendar />
-          <InclusionGrid />
-          <motion.div
-            className="overlay-text"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.95 }}
-            transition={{ delay: 1.2 }}
-          >
-            “Access, partnership, and inclusion. All Present.”
-          </motion.div>
+    <div className="screen">
+      <NavBar title="Community" scrollRef={scrollRef} />
+      <div className="screen-content" ref={scrollRef}>
+        <div className="section-header">Schedule</div>
+        <PartnerCalendar />
+
+        <div className="section-header">Inclusion & Accessibility</div>
+        <InclusionGrid />
+
+        <div className="section-footer" style={{ textAlign: 'center', paddingTop: 20 }}>
+          Access, partnership, and inclusion. All present.
         </div>
-        <InfoPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
       </div>
-      <BottomNav active="info" />
-    </>
+      <InfoPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
+    </div>
   )
 }

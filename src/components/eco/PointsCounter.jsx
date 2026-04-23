@@ -16,5 +16,5 @@ export default function PointsCounter({ to = 1250, duration = 1600 }) {
     return () => cancelAnimationFrame(raf)
   }, [to, duration])
 
-  return <span className="num">{n.toLocaleString()}</span>
+  return <div className="num">{n.toLocaleString()}</div>
 }

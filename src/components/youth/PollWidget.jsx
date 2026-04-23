@@ -7,7 +7,7 @@ export default function PollWidget() {
 
   return (
     <div className="poll-widget">
-      <div className="q">📊 Best after-school program?</div>
+      <div className="q">Best after-school program?</div>
       {[
         { id: 'a', label: 'Basketball League' },
         { id: 'b', label: 'Robotics Club' },
@@ -23,11 +23,11 @@ export default function PollWidget() {
               className="fill"
               initial={{ width: 0 }}
               animate={{ width: `${pct}%` }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
+              transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
             />
             <div className="text">
               <span>{opt.label}</span>
-              <span>{voted ? `${counts[opt.id]}%` : '–'}</span>
+              <span className="pct">{voted ? `${counts[opt.id]}%` : '–'}</span>
             </div>
           </div>
         )

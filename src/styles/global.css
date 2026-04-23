@@ -1,4 +1,28 @@
 :root {
+  /* iOS system colors — light mode */
+  --ios-bg: #f2f2f7;
+  --ios-bg-elev: #ffffff;
+  --ios-bg-grouped: #f2f2f7;
+  --ios-fill: rgba(120, 120, 128, 0.16);
+  --ios-fill-thin: rgba(120, 120, 128, 0.08);
+
+  --ios-label: #000000;
+  --ios-label-2: rgba(60, 60, 67, 0.6);
+  --ios-label-3: rgba(60, 60, 67, 0.3);
+  --ios-label-4: rgba(60, 60, 67, 0.18);
+  --ios-separator: rgba(60, 60, 67, 0.18);
+  --ios-separator-opaque: #c6c6c8;
+
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-orange: #FF9500;
+  --ios-red: #FF3B30;
+  --ios-yellow: #FFCC00;
+  --ios-purple: #AF52DE;
+  --ios-pink: #FF2D55;
+  --ios-teal: #5AC8FA;
+
+  /* Town of Milton brand accents */
   --c-cyan: #00AEEF;
   --c-medblue: #0072BC;
   --c-darkblue: #005DA0;
@@ -7,33 +31,35 @@
   --c-magenta: #A8005C;
   --c-pink: #D4007A;
   --c-darkgreen: #006B54;
-  --c-bg-1: #0a4f8a;
-  --c-bg-2: #1a8fcb;
-  --c-white: #ffffff;
+
+  --radius-card: 14px;
+  --radius-tile: 11px;
+  --radius-pill: 999px;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body, #root {
   width: 100%;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    system-ui, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  color: var(--c-white);
-  overscroll-behavior-y: none;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  color: var(--ios-label);
+  background: var(--ios-bg);
 }
 
 html, body {
   min-height: 100vh;
   min-height: 100dvh;
-}
-
-body {
-  background: linear-gradient(160deg, #0a4f8a 0%, #1a8fcb 100%);
-  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
 
 button {
@@ -42,6 +68,7 @@ button {
   background: none;
   color: inherit;
   cursor: pointer;
+  padding: 0;
 }
 
 a { color: inherit; text-decoration: none; }

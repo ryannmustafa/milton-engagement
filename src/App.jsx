@@ -5,50 +5,32 @@ import FeedbackScreen from './components/feedback/FeedbackScreen.jsx'
 import YouthScreen from './components/youth/YouthScreen.jsx'
 import EcoScreen from './components/eco/EcoScreen.jsx'
 import CommunityScreen from './components/community/CommunityScreen.jsx'
-
-const ORDER = ['home', 'youth', 'feedback', 'eco', 'community']
+import BottomNav from './components/BottomNav.jsx'
 
 export default function App() {
-  const [page, setPage] = useState('home')
-  const [direction, setDirection] = useState(1)
-
-  const navigate = (next) => {
-    const fromIdx = ORDER.indexOf(page)
-    const toIdx = ORDER.indexOf(next)
-    setDirection(toIdx >= fromIdx ? 1 : -1)
-    setPage(next)
-  }
-
-  const home = () => navigate('home')
-
-  const variants = {
-    enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
-  }
+  const [tab, setTab] = useState('home')
 
   return (
     <div className="app-stage">
       <div className="phone-frame">
         <div className="phone-screen">
-          <AnimatePresence mode="wait" custom={direction}>
+          <AnimatePresence mode="wait">
             <motion.div
-              key={page}
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ type: 'tween', ease: 'easeInOut', duration: 0.32 }}
-              style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' }}
+              key={tab}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              style={{ position: 'absolute', inset: 0 }}
             >
-              {page === 'home' && <HomeScreen onNavigate={navigate} />}
-              {page === 'feedback' && <FeedbackScreen onHome={home} />}
-              {page === 'youth' && <YouthScreen onHome={home} />}
-              {page === 'eco' && <EcoScreen onHome={home} />}
-              {page === 'community' && <CommunityScreen onHome={home} />}
+              {tab === 'home' && <HomeScreen onNavigate={setTab} />}
+              {tab === 'feedback' && <FeedbackScreen />}
+              {tab === 'youth' && <YouthScreen />}
+              {tab === 'eco' && <EcoScreen />}
+              {tab === 'community' && <CommunityScreen />}
             </motion.div>
           </AnimatePresence>
+          <BottomNav active={tab} onChange={setTab} />
         </div>
       </div>
     </div>

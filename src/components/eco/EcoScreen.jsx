@@ -1,49 +1,39 @@
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
-import Header from '../Header.jsx'
-import BottomNav from '../BottomNav.jsx'
+import NavBar from '../NavBar.jsx'
 import PointsCounter from './PointsCounter.jsx'
 import ActionLog from './ActionLog.jsx'
 import ProgressBar from './ProgressBar.jsx'
 
-export default function EcoScreen({ onHome }) {
+export default function EcoScreen() {
+  const scrollRef = useRef(null)
   return (
-    <>
-      <Header title="ECO ACTION" onHome={onHome} />
-      <div className="phone-content">
-        <div className="eco-wrap">
-          <motion.div
-            className="eco-title"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <span style={{ fontSize: 22 }}>🌿</span>
-            Milton for Tomorrow Challenge
-          </motion.div>
+    <div className="screen">
+      <NavBar title="Eco Action" scrollRef={scrollRef} />
+      <div className="screen-content" ref={scrollRef}>
+        <motion.div
+          className="eco-hero"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+        >
+          <div className="eyebrow">Milton for Tomorrow</div>
+          <PointsCounter to={1250} />
+          <div className="lbl">Community points earned</div>
+        </motion.div>
 
-          <motion.div
-            className="card points-card"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <PointsCounter to={1250} />
-            <div className="lbl">COMMUNITY POINTS</div>
-          </motion.div>
-
-          <ActionLog />
+        <div className="section-header">Goal</div>
+        <div className="list">
           <ProgressBar value={1250} goal={2000} />
+        </div>
 
-          <motion.div
-            className="overlay-text"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.95 }}
-            transition={{ delay: 1.6 }}
-          >
-            “Sustainability broadens and becomes rewarding.”
-          </motion.div>
+        <div className="section-header">Recent actions</div>
+        <ActionLog />
+
+        <div className="section-footer">
+          Sustainability broadens and becomes rewarding when the whole community pitches in.
         </div>
       </div>
-      <BottomNav active="info" />
-    </>
+    </div>
   )
 }

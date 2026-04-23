@@ -1,22 +1,36 @@
-const ITEMS = [
-  { id: 'info', label: 'Info', icon: 'i' },
-  { id: 'phone', label: 'Phone', icon: '☏' },
-  { id: 'doc', label: 'Doc', icon: '▤' },
+import {
+  HomeIcon, HomeFillIcon,
+  ChatIcon, ChatFillIcon,
+  PlayIcon, PlayFillIcon,
+  LeafIcon, LeafFillIcon,
+  PeopleIcon, PeopleFillIcon,
+} from './Icons.jsx'
+
+const TABS = [
+  { id: 'home', label: 'Home', Icon: HomeIcon, IconFill: HomeFillIcon },
+  { id: 'youth', label: 'Youth', Icon: PlayIcon, IconFill: PlayFillIcon },
+  { id: 'feedback', label: 'Feedback', Icon: ChatIcon, IconFill: ChatFillIcon },
+  { id: 'eco', label: 'Eco', Icon: LeafIcon, IconFill: LeafFillIcon },
+  { id: 'community', label: 'Community', Icon: PeopleIcon, IconFill: PeopleFillIcon },
 ]
 
-export default function BottomNav({ active = 'info', onChange }) {
+export default function BottomNav({ active, onChange }) {
   return (
-    <div className="bottom-nav">
-      {ITEMS.map((item) => (
-        <button
-          key={item.id}
-          className={`nav-item ${active === item.id ? 'active' : ''}`}
-          onClick={() => onChange?.(item.id)}
-          aria-label={item.label}
-        >
-          {item.icon}
-        </button>
-      ))}
-    </div>
+    <nav className="tab-bar">
+      {TABS.map((t) => {
+        const Active = active === t.id
+        const I = Active ? t.IconFill : t.Icon
+        return (
+          <button
+            key={t.id}
+            className={`tab-item ${Active ? 'active' : ''}`}
+            onClick={() => onChange(t.id)}
+          >
+            <I />
+            <span>{t.label}</span>
+          </button>
+        )
+      })}
+    </nav>
   )
 }

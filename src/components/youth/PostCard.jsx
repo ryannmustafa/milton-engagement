@@ -1,68 +1,73 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { HeartIcon, HeartFillIcon, CommentIcon, ShareIcon, PollIcon } from '../Icons.jsx'
 import PollWidget from './PollWidget.jsx'
 
-export default function PostCard({ user, initial, caption, gradient, likes, comments, hasPoll }) {
+export default function PostCard({ user, initial, time, caption, gradient, avatarColor, likes, comments, hasPoll }) {
   const [liked, setLiked] = useState(false)
   const [bursts, setBursts] = useState([])
 
   const onLike = () => {
     setLiked((l) => !l)
-    const id = Math.random()
-    setBursts((b) => [...b, id])
-    setTimeout(() => setBursts((b) => b.filter((x) => x !== id)), 700)
+    if (!liked) {
+      const id = Math.random()
+      setBursts((b) => [...b, id])
+      setTimeout(() => setBursts((b) => b.filter((x) => x !== id)), 700)
+    }
   }
 
   return (
-    <motion.div
-      className="post-card"
-      whileHover={{ y: -2 }}
-      transition={{ type: 'spring', stiffness: 200 }}
-    >
-      <div className="video-area" style={{ background: gradient }}>
-        <div className="user-row">
-          <div className="avatar">{initial}</div>
-          <span className="user-name">@{user}</span>
+    <motion.div className="post-card" whileTap={{ scale: 0.995 }}>
+      <div className="post-header">
+        <div className="avatar" style={{ background: avatarColor }}>{initial}</div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <span className="name">{user}</span>
+          <span className="time">{time}</span>
         </div>
+        <span className="more">···</span>
+      </div>
+      <div className="post-media" style={{ background: gradient }}>
         <span className="caption">{caption}</span>
       </div>
-      <div className="actions">
-        <div className="a" onClick={onLike} style={{ position: 'relative' }}>
+      <div className="post-actions">
+        <div className="a" onClick={onLike}>
           <motion.span
-            className="icon"
-            animate={liked ? { scale: [1, 1.6, 1], color: '#E8512F' } : { scale: 1 }}
-            transition={{ type: 'spring', stiffness: 280 }}
+            animate={liked ? { scale: [1, 1.3, 1] } : {}}
+            transition={{ type: 'spring', stiffness: 320, damping: 16 }}
+            style={{ color: liked ? 'var(--ios-red)' : 'var(--ios-label)', display: 'flex', position: 'relative' }}
           >
-            {liked ? '❤️' : '🤍'}
+            {liked ? <HeartFillIcon /> : <HeartIcon />}
+            <AnimatePresence>
+              {bursts.map((id) => (
+                <motion.span
+                  key={id}
+                  className="heart-burst"
+                  initial={{ y: 0, opacity: 1, scale: 0.5 }}
+                  animate={{ y: -38, opacity: 0, scale: 1.6 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7 }}
+                  style={{ color: 'var(--ios-red)' }}
+                >
+                  <HeartFillIcon />
+                </motion.span>
+              ))}
+            </AnimatePresence>
           </motion.span>
           <span>{liked ? likes + 1 : likes}</span>
-          <AnimatePresence>
-            {bursts.map((id) => (
-              <motion.span
-                key={id}
-                className="heart-burst"
-                initial={{ y: 0, opacity: 1, scale: 0.6 }}
-                animate={{ y: -36, opacity: 0, scale: 1.4 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.7 }}
-              >
-                ❤️
-              </motion.span>
-            ))}
-          </AnimatePresence>
         </div>
         <div className="a">
-          <span className="icon">💬</span>
+          <CommentIcon />
           <span>{comments}</span>
         </div>
         <div className="a">
-          <span className="icon">↗</span>
-          <span>Share</span>
+          <ShareIcon />
         </div>
-        <div className="a">
-          <span className="icon">📊</span>
-          <span>Poll</span>
-        </div>
+        <div className="spacer" />
+        {hasPoll && (
+          <div className="a">
+            <PollIcon />
+          </div>
+        )}
       </div>
       {hasPoll && <PollWidget />}
     </motion.div>

@@ -1,45 +1,61 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Chevron } from '../Icons.jsx'
 
-const TYPES = ['Survey', 'Interview', 'Complaint']
+const TYPES = [
+  { id: 'survey', label: 'Survey', sub: 'Multi-question form', icon: '📝', color: '#007AFF' },
+  { id: 'interview', label: 'Interview', sub: 'Schedule a 1:1 slot', icon: '🎤', color: '#FF9500' },
+  { id: 'complaint', label: 'Complaint', sub: 'File a formal request', icon: '⚠️', color: '#FF3B30' },
+]
 
 export default function CommunicationType() {
   const [open, setOpen] = useState(false)
-  const [type, setType] = useState('Survey')
+  const [type, setType] = useState('survey')
+  const current = TYPES.find((t) => t.id === type)
 
   return (
-    <div className="card comm-type-card">
-      <div className="label-row">
-        <span>Communication Type</span>
-        <span className="check">✓</span>
+    <>
+      <div className="list">
+        <button className="list-row" onClick={() => setOpen((o) => !o)}>
+          <div className="icon-tile" style={{ background: current.color }}>{current.icon}</div>
+          <div className="row-body">
+            <div className="row-title">Communication Type</div>
+            <div className="row-sub">{current.label}</div>
+          </div>
+          <Chevron className="chevron" style={{ transform: open ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }} />
+        </button>
       </div>
-      <div className="selected">{type}</div>
-      <div className="dropdown" onClick={() => setOpen((o) => !o)}>
-        <span>Interview Slots</span>
-        <span style={{ transition: 'transform 0.2s', display: 'inline-block', transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</span>
-      </div>
+
       <AnimatePresence>
         {open && (
           <motion.div
-            className="dropdown-list"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            style={{ overflow: 'hidden' }}
           >
-            {TYPES.map((t) => (
-              <button
-                key={t}
-                onClick={() => {
-                  setType(t)
-                  setOpen(false)
-                }}
-              >
-                {t}
-              </button>
-            ))}
+            <div className="dropdown-list">
+              {TYPES.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => {
+                    setType(t.id)
+                    setOpen(false)
+                  }}
+                >
+                  <span style={{ marginRight: 12 }}>{t.icon}</span>
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span>{t.label}</span>
+                    <span style={{ fontSize: 13, color: 'var(--ios-label-2)' }}>{t.sub}</span>
+                  </div>
+                  {type === t.id && <span className="check">✓</span>}
+                </button>
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   )
 }
