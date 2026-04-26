@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { HeartIcon, HeartFillIcon, CommentIcon, ShareIcon, PollIcon } from '../Icons.jsx'
 import PollWidget from './PollWidget.jsx'
 
-export default function PostCard({ user, initial, time, caption, gradient, avatarColor, likes, comments, hasPoll }) {
+export default function PostCard({ user, initial, time, caption, image, gradient, avatarColor, likes, comments, hasPoll }) {
   const [liked, setLiked] = useState(false)
   const [bursts, setBursts] = useState([])
+  const [imgLoaded, setImgLoaded] = useState(false)
 
   const onLike = () => {
     setLiked((l) => !l)
@@ -27,6 +28,16 @@ export default function PostCard({ user, initial, time, caption, gradient, avata
         <span className="more">···</span>
       </div>
       <div className="post-media" style={{ background: gradient }}>
+        {image && (
+          <img
+            className={`post-image ${imgLoaded ? 'loaded' : ''}`}
+            src={image}
+            alt=""
+            loading="lazy"
+            onLoad={() => setImgLoaded(true)}
+          />
+        )}
+        <div className="post-overlay" />
         <span className="caption">{caption}</span>
       </div>
       <div className="post-actions">
